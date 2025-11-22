@@ -1,0 +1,11 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/product/product",
+    "pages/cart/cart"
+  ],
+  "window": {
+    "defaultTitle": "3D商品展示",
+    "titleBarColor": "#ffffff"
+  }
+}

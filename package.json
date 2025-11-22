@@ -1,0 +1,8 @@
+{
+  "name": "alipay-3d-shop",
+  "version": "1.0.0",
+  "description": "支付宝小程序 3D 商品展示",
+  "dependencies": {
+    "three": "^0.150.0"
+  }
+}

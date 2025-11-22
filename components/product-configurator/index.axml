@@ -1,0 +1,49 @@
+<view class="configurator">
+  <!-- 颜色选择 -->
+  <view class="config-section">
+    <text class="section-title">颜色</text>
+    <view class="color-list">
+      <view
+        a:for="{{colors}}"
+        class="color-item {{selectedColor === item.id ? 'active' : ''}}"
+        style="background-color: {{item.hex}}"
+        onTap="selectColor"
+        data-color="{{item}}"
+      >
+        <view class="check-icon" a:if="{{selectedColor === item.id}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 材质选择 -->
+  <view class="config-section">
+    <text class="section-title">材质</text>
+    <view class="material-list">
+      <view
+        a:for="{{materials}}"
+        class="material-item {{selectedMaterial === item.id ? 'active' : ''}}"
+        onTap="selectMaterial"
+        data-material="{{item}}"
+      >
+        <view class="material-preview-placeholder"></view>
+        <text class="material-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 配件选择 -->
+  <view class="config-section" a:if="{{accessories.length > 0}}">
+    <text class="section-title">配件</text>
+    <view class="accessory-list">
+      <view
+        a:for="{{accessories}}"
+        class="accessory-item {{selectedAccessories.includes(item.id) ? 'active' : ''}}"
+        onTap="toggleAccessory"
+        data-accessory="{{item}}"
+      >
+        <text>{{item.name}}</text>
+        <text class="accessory-price">+¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+</view>

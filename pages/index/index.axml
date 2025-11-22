@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="header">
+    <text class="title">3D 商品展示</text>
+  </view>
+
+  <view class="product-grid">
+    <view
+      a:for="{{products}}"
+      class="product-card"
+      onTap="goToProduct"
+      data-id="{{item.id}}"
+    >
+      <view class="product-placeholder">
+        <text class="placeholder-icon">📦</text>
+      </view>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">¥{{item.price}}</text>
+        <view class="tag-3d">3D</view>
+      </view>
+    </view>
+  </view>
+</view>

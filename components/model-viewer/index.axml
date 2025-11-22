@@ -1,0 +1,28 @@
+<view class="model-viewer-container">
+  <canvas
+    id="webgl-canvas"
+    type="webgl"
+    class="webgl-canvas"
+    onTouchStart="onTouchStart"
+    onTouchMove="onTouchMove"
+    onTouchEnd="onTouchEnd"
+  />
+
+  <!-- 加载进度 -->
+  <view class="loading-overlay" a:if="{{loading}}">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%"/>
+    </view>
+    <text class="progress-text">加载中 {{progress}}%</text>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="controls">
+    <view class="control-btn" onTap="resetCamera">
+      <text>重置视角</text>
+    </view>
+    <view class="control-btn" onTap="toggleAutoRotate">
+      <text>{{autoRotate ? '停止旋转' : '自动旋转'}}</text>
+    </view>
+  </view>
+</view>

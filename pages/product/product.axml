@@ -1,0 +1,45 @@
+<view class="product-page">
+  <block a:if="{{product}}">
+    <!-- 3D 模型展示区 -->
+    <model-viewer
+      ref="modelViewer"
+      modelType="{{product.modelType}}"
+      backgroundColor="#f8f8f8"
+      onModelLoaded="onModelLoaded"
+    />
+
+    <!-- 商品信息 -->
+    <view class="product-detail">
+      <view class="product-header">
+        <text class="product-name">{{product.name}}</text>
+        <text class="product-price">¥{{totalPrice}}</text>
+      </view>
+
+      <text class="product-desc">{{product.description}}</text>
+
+      <!-- 配置器 -->
+      <product-configurator
+        ref="configurator"
+        colors="{{product.colors}}"
+        materials="{{product.materials}}"
+        accessories="{{product.accessories}}"
+        modelViewer="{{modelViewerRef}}"
+        onConfigChange="onConfigChange"
+      />
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <view class="action-btn cart-btn" onTap="addToCart">
+        <text>加入购物车</text>
+      </view>
+      <view class="action-btn buy-btn" onTap="buyNow">
+        <text>立即购买</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="loading-page" a:else>
+    <text>加载中...</text>
+  </view>
+</view>

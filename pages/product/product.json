@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "model-viewer": "/components/model-viewer/index",
+    "product-configurator": "/components/product-configurator/index"
+  }
+}

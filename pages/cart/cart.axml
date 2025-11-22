@@ -1,0 +1,36 @@
+<view class="cart-page">
+  <view class="cart-list" a:if="{{cartItems.length > 0}}">
+    <view a:for="{{cartItems}}" class="cart-item">
+      <view class="item-info">
+        <text class="item-name">{{item.productName}}</text>
+        <text class="item-config">
+          颜色: {{item.config.color}} | 材质: {{item.config.material}}
+        </text>
+        <text class="item-price">¥{{item.price}}</text>
+      </view>
+      <view class="item-actions">
+        <view class="quantity-control">
+          <text class="qty-btn" onTap="decreaseQty" data-index="{{index}}">-</text>
+          <text class="qty-num">{{item.quantity}}</text>
+          <text class="qty-btn" onTap="increaseQty" data-index="{{index}}">+</text>
+        </view>
+        <text class="delete-btn" onTap="removeItem" data-index="{{index}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-cart" a:else>
+    <text>购物车是空的</text>
+  </view>
+
+  <!-- 结算栏 -->
+  <view class="checkout-bar" a:if="{{cartItems.length > 0}}">
+    <view class="total">
+      <text>合计：</text>
+      <text class="total-price">¥{{totalAmount}}</text>
+    </view>
+    <view class="checkout-btn" onTap="checkout">
+      <text>支付宝支付</text>
+    </view>
+  </view>
+</view>
